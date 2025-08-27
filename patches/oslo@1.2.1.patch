@@ -1,0 +1,66 @@
+diff --git a/node_modules/oslo/password/dist/index.mjs b/node_modules/oslo/password/dist/index.mjs
+index 927d32c..774f4d2 100644
+--- a/node_modules/oslo/password/dist/index.mjs
++++ b/node_modules/oslo/password/dist/index.mjs
+@@ -10,7 +10,10 @@
+ 	"use strict";
+ 	if (globalThis.Bun) {
+ 		const { Argon2id: Argon2id2 } = await import(
+-			"oslo/password/bun"
++			"oslo/password/bun"
++		);
++		const { Bcrypt: Bcrypt2 } = await import(
++			"oslo/password/bun"
+ 		);
+ 		return {
+ 			Argon2id: Argon2id2,
+@@ -21,11 +24,14 @@
+ 		return module.exports;
+ 	}
+ 	const { Argon2id: Argon2id2 } = await import(
+-		"oslo/password/node"
++		"oslo/password/node"
++	);
++	const { Bcrypt: Bcrypt2 } = await import(
++		"oslo/password/node"
+ 	);
+ 	return {
+ 		Argon2id: Argon2id2,
+-		Bcrypt: class Bcrypt {
++		Bcrypt: Bcrypt2 ?? class Bcrypt {
+ 			async hash(p) {
+ 				return this.hash(p);
+ 			}
+diff --git a/node_modules/oslo/dist/index.mjs b/node_modules/oslo/dist/index.mjs
+index 7234676..0346067 100644
+--- a/node_modules/oslo/dist/index.mjs
++++ b/node_modules/oslo/dist/index.mjs
+@@ -10,7 +10,10 @@
+ 	"use strict";
+ 	if (globalThis.Bun) {
+ 		const { HMAC: HMAC2 } = await import(
+-			"oslo/bun"
++			"oslo/bun"
++		);
++		const { PBKDF2: PBKDF2_ } = await import(
++			"oslo/bun"
+ 		);
+ 		return {
+ 			HMAC: HMAC2,
+@@ -21,11 +24,14 @@
+ 		return module.exports;
+ 	}
+ 	const { HMAC: HMAC2 } = await import(
+-		"oslo/node"
++		"oslo/node"
++	);
++	const { PBKDF2: PBKDF2_ } = await import(
++		"oslo/node"
+ 	);
+ 	return {
+ 		HMAC: HMAC2,
+-		PBKDF2: class PBKDF2 {
++		PBKDF2: PBKDF2_ ?? class PBKDF2 {
+ 			async deriveKey(s, p) {
+ 				return this.deriveKey(s, p);
+ 			}
